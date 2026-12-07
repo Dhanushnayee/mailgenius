@@ -1,0 +1,193 @@
+name: MailGenius AI CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (JS-Only, Lint, Vitest, Production Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Enforce JavaScript-only frontend policy
+        run: |
+          TS_FILES=$(find src e2e -type f \( -name '*.ts' -o -name '*.tsx' \) 2>/dev/null || true)
+          if [ -n "$TS_FILES" ]; then
+            echo "ERROR: TypeScript files found in JS-only frontend:"
+            echo "$TS_FILES"
+            exit 1
+          fi
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run Vitest unit and integration suite
+        run: npm test
+
+      - name: Build production frontend bundle
+        env:
+          VITE_API_BASE_URL: https://api.mailgenius.example/api/v1
+          VITE_DEMO_LOGIN_ENABLED: "false"
+        run: npm run build
+
+      - name: Scan built bundle for hardcoded secrets or localhost fallbacks
+        run: |
+          if grep -rnE 'localhost:8000|AIzaSy|sk_live_|whsec_|GOCSPX-' dist/; then
+            echo "ERROR: Prohibited secret pattern or localhost fallback found in dist/"
+            exit 1
+          fi
+
+  backend-static-and-pure:
+    name: Backend Static Syntax & Pure-Python Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile all Python files
+        run: find backend -name '*.py' -print0 | xargs -0 python3 -m py_compile
+
+      - name: Run all pure-Python stdlib unit tests
+        run: |
+          PURE_TESTS=$(find backend -name 'test*pure*.py' | sort)
+          PYTHONPATH=backend python3 -m unittest $PURE_TESTS -v
+
+  backend-django-postgres:
+    name: Backend Django + PostgreSQL 15 Integration & Security Suite
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: mailgenius_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_postgres_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d mailgenius_db"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DJANGO_SECRET_KEY: ci-test-secret-key-at-least-fifty-characters-long-1234567890
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+      DB_NAME: mailgenius_db
+      DB_USER: postgres
+      DB_PASSWORD: ci_postgres_password
+      DB_HOST: 127.0.0.1
+      DB_PORT: "5432"
+      FRONTEND_URL: http://localhost:3000
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+      CSRF_TRUSTED_ORIGINS: http://localhost:3000
+      DEMO_ACCOUNT_ENABLED: "False"
+      EMAIL_PROVIDER: unconfigured
+      PAYMENT_PROVIDER: unconfigured
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements/*.txt
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: pip install -r requirements/development.txt
+
+      - name: Verify no pending model migrations
+        working-directory: backend
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Apply PostgreSQL migrations
+        working-directory: backend
+        run: python manage.py migrate --noinput
+
+      - name: Seed configurable subscription plans
+        working-directory: backend
+        run: python manage.py seed_subscription_plans
+
+      - name: Run Django production security check (--deploy)
+        working-directory: backend
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.production
+          DJANGO_SECRET_KEY: ci-prod-check-key-with-high-entropy-50-plus-characters-9876543210!
+          JWT_SIGNING_KEY: ci-prod-jwt-signing-key-with-high-entropy-50-plus-characters-12345!
+          DJANGO_ALLOWED_HOSTS: api.mailgenius.example
+          FRONTEND_URL: https://app.mailgenius.example
+          CORS_ALLOWED_ORIGINS: https://app.mailgenius.example
+          CSRF_TRUSTED_ORIGINS: https://app.mailgenius.example
+          AUTH_COOKIE_SECURE: "True"
+          DJANGO_SECURE_SSL_REDIRECT: "True"
+        run: python manage.py check --deploy
+
+      - name: Run full Django test suite on PostgreSQL
+        working-directory: backend
+        run: python manage.py test --verbosity=2
+
+      - name: Run Phase 18/20 automation worker single-pass check
+        working-directory: backend
+        run: python manage.py run_automation_worker --once --batch-size 5
+
+  e2e-playwright:
+    name: E2E Smoke (Playwright Chromium — Manual / Main Branch)
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    needs: [frontend, backend-django-postgres]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install frontend dependencies & Playwright Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E smoke tests
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:4173
+        run: |
+          npm run build
+          npx vite preview --host 127.0.0.1 --port 4173 &
+          SERVER_PID=$!
+          sleep 3
+          npx playwright test || (kill $SERVER_PID; exit 1)
+          kill $SERVER_PID

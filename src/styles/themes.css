@@ -1,0 +1,162 @@
+/* MailGenius AI — Semantic Light & Dark Theme Tokens (WCAG 2.2 AA Contrast) */
+
+:root {
+  color-scheme: light;
+
+  /* Brand & Accent (10% budget) */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-active: #1e40af;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #eff6ff;
+  --color-primary-soft-border: #bfdbfe;
+  --color-primary-soft-text: #1d4ed8;
+
+  --color-secondary: #f1f5f9;
+  --color-secondary-hover: #e2e8f0;
+  --color-secondary-foreground: #0f172a;
+
+  --color-accent: #0f766e;
+  --color-accent-soft: #f0fdfa;
+  --color-accent-soft-text: #115e59;
+
+  /* Neutral Canvas & Surfaces (60% canvas / 30% structural) */
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-surface-hover: #f1f5f9;
+  --color-surface-elevated: #ffffff;
+  --color-sidebar: #ffffff;
+  --color-navbar: #ffffff;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Typography */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #596678;
+
+  /* Semantic Status (Always paired with text or icon) */
+  --color-success: #15803d;
+  --color-success-soft: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-success-text: #047857;
+
+  --color-warning: #b45309;
+  --color-warning-soft: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-warning-text: #92400e;
+
+  --color-error: #dc2626;
+  --color-error-hover: #b91c1c;
+  --color-error-foreground: #ffffff;
+  --color-error-soft: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-error-text: #b91c1c;
+
+  --color-info: #0369a1;
+  --color-info-soft: #f0f9ff;
+  --color-info-border: #bae6fd;
+  --color-info-text: #0369a1;
+
+  /* Overlay & Focus */
+  --color-backdrop: rgba(15, 23, 42, 0.48);
+  --color-focus-ring: #2563eb;
+
+  /* Scrollbar */
+  --color-scrollbar-thumb: rgba(100, 116, 139, 0.28);
+  --color-scrollbar-thumb-hover: rgba(100, 116, 139, 0.48);
+
+  /* Elevation / Shadows (Single-elevation restraint) */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.22);
+
+  /* Legacy Phase 2 aliases preserved for backwards compatibility */
+  --bg-canvas: var(--color-background);
+  --bg-surface: var(--color-surface);
+  --border-default: var(--color-border);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --brand-primary: var(--color-primary);
+  --brand-primary-hover: var(--color-primary-hover);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Brand & Accent (White on #2563EB = 5.17:1 AA) */
+  --color-primary: #2563eb;
+  --color-primary-hover: #3b82f6;
+  --color-primary-active: #1d4ed8;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: rgba(59, 130, 246, 0.16);
+  --color-primary-soft-border: rgba(96, 165, 250, 0.3);
+  --color-primary-soft-text: #93c5fd;
+
+  --color-secondary: #1e293b;
+  --color-secondary-hover: #293548;
+  --color-secondary-foreground: #f8fafc;
+
+  --color-accent: #14b8a6;
+  --color-accent-soft: rgba(20, 184, 166, 0.16);
+  --color-accent-soft-text: #5eead4;
+
+  /* Rich Cool Slate Dark Surfaces (brightness delta <= 12%) */
+  --color-background: #0b1120;
+  --color-surface: #111827;
+  --color-surface-subtle: #182234;
+  --color-surface-hover: #1e293b;
+  --color-surface-elevated: #192336;
+  --color-sidebar: #0e1627;
+  --color-navbar: #0e1627;
+
+  /* Borders */
+  --color-border: #1f2b3e;
+  --color-border-strong: #334155;
+
+  /* Typography */
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+
+  /* Semantic Status */
+  --color-success: #22c55e;
+  --color-success-soft: rgba(16, 185, 129, 0.16);
+  --color-success-border: rgba(52, 211, 153, 0.3);
+  --color-success-text: #6ee7b7;
+
+  --color-warning: #f59e0b;
+  --color-warning-soft: rgba(245, 158, 11, 0.16);
+  --color-warning-border: rgba(251, 191, 36, 0.3);
+  --color-warning-text: #fcd34d;
+
+  --color-error: #dc2626;
+  --color-error-hover: #ef4444;
+  --color-error-foreground: #ffffff;
+  --color-error-soft: rgba(239, 68, 68, 0.16);
+  --color-error-border: rgba(248, 113, 113, 0.3);
+  --color-error-text: #fca5a5;
+
+  --color-info: #38bdf8;
+  --color-info-soft: rgba(14, 165, 233, 0.16);
+  --color-info-border: rgba(56, 189, 248, 0.3);
+  --color-info-text: #7dd3fc;
+
+  /* Overlay & Focus */
+  --color-backdrop: rgba(2, 6, 23, 0.72);
+  --color-focus-ring: #60a5fa;
+
+  /* Scrollbar */
+  --color-scrollbar-thumb: rgba(148, 163, 184, 0.24);
+  --color-scrollbar-thumb-hover: rgba(148, 163, 184, 0.42);
+
+  /* Elevation / Shadows */
+  --shadow-xs: 0 1px 2px rgba(2, 6, 23, 0.35);
+  --shadow-sm: 0 2px 8px -1px rgba(2, 6, 23, 0.45);
+  --shadow-md: 0 12px 28px -6px rgba(2, 6, 23, 0.6);
+  --shadow-lg: 0 28px 56px -12px rgba(2, 6, 23, 0.78);
+}

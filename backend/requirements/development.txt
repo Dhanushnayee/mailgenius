@@ -1,0 +1,4 @@
+-r base.txt
+
+# Local development & static analysis tools
+ruff==0.11.4

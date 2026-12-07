@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+coverage/
+backend/
+bun.lock
+package-lock.json
+docs/
+*.md

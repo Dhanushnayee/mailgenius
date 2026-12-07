@@ -1,0 +1,106 @@
+/* MailGenius AI — Reusable Design System Utility Classes */
+
+@layer components {
+  /* Consistent responsive outer padding for main content containers */
+  .mg-page-padding,
+  .mg-page-container {
+    padding-block: var(--page-padding-y);
+    padding-inline: var(--page-padding-x);
+  }
+
+  /* Avoid nested double padding when PageContainer is mounted inside AppShell MainContent */
+  [data-main-content-shell='true'] .mg-page-container {
+    padding-block: 0;
+    padding-inline: 0;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-sans);
+  }
+
+  .font-code {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-display {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    font-weight: 700;
+  }
+
+  .text-page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-page-title);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  .text-section-title {
+    font-family: var(--font-display);
+    font-size: var(--text-section-title);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  .text-card-title {
+    font-family: var(--font-display);
+    font-size: var(--text-card-title);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  /* Subtle, non-intrusive scrollbars for independent AppShell scroll panes */
+  .mg-scroll-region {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
+    overscroll-behavior: contain;
+  }
+
+  .mg-scroll-region::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .mg-scroll-region::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .mg-scroll-region::-webkit-scrollbar-thumb {
+    background-color: var(--color-scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  .mg-scroll-region::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-scrollbar-thumb-hover);
+  }
+
+  .mg-skip-link {
+    position: fixed;
+    top: -999px;
+    left: 0.75rem;
+    z-index: 100;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    padding: 0.5rem 0.875rem;
+    font-size: var(--text-body);
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+  }
+
+  .mg-skip-link:focus {
+    top: 0.75rem;
+  }
+}
