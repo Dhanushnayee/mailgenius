@@ -512,17 +512,25 @@ NOTIFICATION_EMAIL_DELIVERY_ENABLED = get_env_bool(
 NOTIFICATION_EMAIL_MAX_RETRIES = get_env_int("NOTIFICATION_EMAIL_MAX_RETRIES", default=3)
 
 # CORS & CSRF foundations (strict allowlist; never unrestricted wildcard)
+
+# CORS & CSRF foundations
 FRONTEND_URL = get_env_str("FRONTEND_URL", default="http://localhost:3000")
 CORS_ALLOWED_ORIGINS = get_env_list("CORS_ALLOWED_ORIGINS", default="")
 CORS_ALLOW_ALL_ORIGINS = False
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = get_env_list("CSRF_TRUSTED_ORIGINS", default="")
+
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = AUTH_COOKIE_SAMESITE
-CSRF_COOKIE_HTTPONLY = False  # Readable by Axios xsrfCookieName for double-submit CSRF header
-CSRF_COOKIE_SAMESITE = AUTH_COOKIE_SAMESITE
+SESSION_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SAMESITE = "None" if IS_PRODUCTION_ENV else AUTH_COOKIE_SAMESITE
+
+CSRF_COOKIE_HTTPONLY = False
+CSRF_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SAMESITE = "None" if IS_PRODUCTION_ENV else AUTH_COOKIE_SAMESITE
+
 CSRF_COOKIE_NAME = "csrftoken"
 CSRF_HEADER_NAME = "HTTP_X_CSRFTOKEN"
+
 
 # Centralized logging with automatic secret/PII redaction and X-Request-ID correlation
 LOG_LEVEL = get_env_str("DJANGO_LOG_LEVEL", default="INFO").upper()
