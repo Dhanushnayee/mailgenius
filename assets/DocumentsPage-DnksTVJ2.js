@@ -1,0 +1,1 @@
+import e from"./DocumentAIPage-CjJeCgqD.js";import{t}from"./vendor-react-CPw-Vt_I.js";var n=t();function r(){return(0,n.jsx)(e,{})}export{r as default};
