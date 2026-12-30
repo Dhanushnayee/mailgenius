@@ -1,0 +1,32 @@
+[project]
+name = "mailgenius-backend"
+version = "0.1.0"
+description = "MailGenius AI Django REST Framework backend"
+requires-python = ">=3.11,<3.14"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [
+    ".venv",
+    "__pycache__",
+    "migrations",
+    "staticfiles",
+    "media",
+]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "S"]
+ignore = [
+    "S101",  # Allow assert in test files
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests.py" = ["S105", "S106"]
+"**/test_*.py" = ["S105", "S106"]
+"**/tests/*.py" = ["S105", "S106"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

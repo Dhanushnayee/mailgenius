@@ -1,0 +1,5 @@
+-r base.txt
+
+# Production WSGI server and static asset serving foundation (Phase 20 deployment)
+gunicorn==23.0.0
+whitenoise==6.9.0

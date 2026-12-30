@@ -1,0 +1,53 @@
+# Frontend / Node
+node_modules/
+build/
+dist/
+coverage/
+.vite/
+
+# Environment files (keep example templates)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Backend / Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+staticfiles/
+backend/staticfiles/
+backend/media/
+
+# Local development databases
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# Editor / IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+tmp/
+*.tmp

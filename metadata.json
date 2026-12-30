@@ -1,0 +1,8 @@
+{
+  "name": "4 MailGenius AI",
+  "description": "AI-powered email productivity and communication platform for generating, editing, translating, summarizing, automating, and sending emails with Gmail integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

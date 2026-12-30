@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MailGenius AI</title>
+    <meta
+      name="description"
+      content="AI-powered email productivity and communication platform for generating, editing, translating, summarizing, automating, and sending emails with Gmail integration."
+    />
+    <meta property="og:title" content="MailGenius AI" />
+    <meta
+      property="og:description"
+      content="AI-powered email productivity and communication platform for generating, editing, translating, summarizing, automating, and sending emails with Gmail integration."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('mg_theme') || 'system';
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = pref === 'dark' || (pref === 'system' && prefersDark) ? 'dark' : 'light';
+          var root = document.documentElement;
+          root.classList.toggle('dark', resolved === 'dark');
+          root.dataset.theme = resolved;
+          root.style.colorScheme = resolved;
+        } catch (_err) {
+          /* Ignore storage access errors in restricted frames */
+        }
+        try {
+          var savedPath = sessionStorage.getItem('mg_spa_redirect');
+          if (savedPath) {
+            sessionStorage.removeItem('mg_spa_redirect');
+            if (savedPath.charAt(0) === '/' && savedPath.indexOf('//') !== 0) {
+              var resolvedUrl = new URL(savedPath, window.location.origin);
+              if (resolvedUrl.origin === window.location.origin) {
+                window.history.replaceState(
+                  null,
+                  '',
+                  resolvedUrl.pathname + resolvedUrl.search + resolvedUrl.hash,
+                );
+              }
+            }
+          }
+        } catch (_spaErr) {
+          /* Ignore storage/history restrictions */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

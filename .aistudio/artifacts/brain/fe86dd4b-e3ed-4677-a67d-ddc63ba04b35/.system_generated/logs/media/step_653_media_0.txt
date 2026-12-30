@@ -1,0 +1,1084 @@
+TypeError: Can't instantiate abstract class FakeGeminiProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_generation_history_filtering_and_cross_user_isolation (apps.ai_engine.tests.test_email_generation_api.AIEmailGenerationAPITests.test_generation_history_filtering_and_cross_user_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_email_generation_api.py", line 160, in test_generation_history_filtering_and_cross_user_isolation
+    ids = [item["id"] for item in list_res.data["data"]["results"]]
+                                  ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'results'
+
+======================================================================
+ERROR: test_timeout_returns_504_and_quota_returns_429 (apps.ai_engine.tests.test_email_generation_api.AIEmailGenerationAPITests.test_timeout_returns_504_and_quota_returns_429)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_email_generation_api.py", line 115, in test_timeout_returns_504_and_quota_returns_429
+    timeout_provider = FakeGeminiProvider(error=AIProviderTimeoutError("Gemini timed out"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeGeminiProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_foreign_draft_id_is_rejected_and_deleted_draft_sets_null (apps.ai_engine.tests.test_email_generation_service.EmailGenerationServiceTests.test_foreign_draft_id_is_rejected_and_deleted_draft_sets_null)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_email_generation_service.py", line 206, in test_foreign_draft_id_is_rejected_and_deleted_draft_sets_null
+    provider = FakeGeminiProvider()
+               ^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeGeminiProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_idempotency_key_prevents_duplicate_gemini_calls (apps.ai_engine.tests.test_email_generation_service.EmailGenerationServiceTests.test_idempotency_key_prevents_duplicate_gemini_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_email_generation_service.py", line 164, in test_idempotency_key_prevents_duplicate_gemini_calls
+    provider = FakeGeminiProvider()
+               ^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeGeminiProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_multiple_variations_use_single_gemini_call (apps.ai_engine.tests.test_email_generation_service.EmailGenerationServiceTests.test_multiple_variations_use_single_gemini_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_email_generation_service.py", line 145, in test_multiple_variations_use_single_gemini_call
+    provider = FakeGeminiProvider(responses=[multi_payload])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeGeminiProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_single_generation_records_ai_request_usage_and_generation_history (apps.ai_engine.tests.test_email_generation_service.EmailGenerationServiceTests.test_single_generation_records_ai_request_usage_and_generation_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_email_generation_service.py", line 102, in test_single_generation_records_ai_request_usage_and_generation_history
+    provider = FakeGeminiProvider()
+               ^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeGeminiProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_timeout_records_failed_ai_request_and_no_generation_record (apps.ai_engine.tests.test_email_generation_service.EmailGenerationServiceTests.test_timeout_records_failed_ai_request_and_no_generation_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_email_generation_service.py", line 184, in test_timeout_records_failed_ai_request_and_no_generation_record
+    provider = FakeGeminiProvider(error=AIProviderTimeoutError("Timed out"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeGeminiProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_usage_limit_blocks_generation_before_provider_call (apps.ai_engine.tests.test_email_generation_service.EmailGenerationServiceTests.test_usage_limit_blocks_generation_before_provider_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_email_generation_service.py", line 177, in test_usage_limit_blocks_generation_before_provider_call
+    provider = FakeGeminiProvider()
+               ^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeGeminiProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_all_four_phase12_generation_endpoints_succeed_and_populate_user_isolated_history (apps.ai_engine.tests.test_phase12_api.Phase12APITests.test_all_four_phase12_generation_endpoints_succeed_and_populate_user_isolated_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_phase12_api.py", line 72, in test_all_four_phase12_generation_endpoints_succeed_and_populate_user_isolated_history
+    provider=FakePhase12Provider(
+             ^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakePhase12Provider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_authentication_and_verified_permission_enforced_across_all_endpoints (apps.ai_engine.tests.test_phase12_api.Phase12APITests.test_authentication_and_verified_permission_enforced_across_all_endpoints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 81, in reverse
+    extra, resolver = resolver.namespace_dict[ns]
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^
+KeyError: 'ai_engine'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_phase12_api.py", line 58, in test_authentication_and_verified_permission_enforced_across_all_endpoints
+    url = reverse(route_name)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 92, in reverse
+    raise NoReverseMatch("%s is not a registered namespace" % key)
+django.urls.exceptions.NoReverseMatch: 'ai_engine' is not a registered namespace
+
+======================================================================
+ERROR: test_validation_errors_and_provider_error_status_mapping (apps.ai_engine.tests.test_phase12_api.Phase12APITests.test_validation_errors_and_provider_error_status_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 81, in reverse
+    extra, resolver = resolver.namespace_dict[ns]
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^
+KeyError: 'ai_engine'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_phase12_api.py", line 213, in test_validation_errors_and_provider_error_status_mapping
+    reverse("ai_engine:email-translate"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 92, in reverse
+    raise NoReverseMatch("%s is not a registered namespace" % key)
+django.urls.exceptions.NoReverseMatch: 'ai_engine' is not a registered namespace
+
+======================================================================
+ERROR: test_cross_user_draft_id_rejected (apps.ai_engine.tests.test_phase12_services.Phase12ServicesTests.test_cross_user_draft_id_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_phase12_services.py", line 143, in test_cross_user_draft_id_rejected
+    provider = FakePhase12Provider(response_payload={"summary": "Should not run"})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakePhase12Provider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_smart_reply_service_persists_privacy_minimized_metadata_and_idempotency (apps.ai_engine.tests.test_phase12_services.Phase12ServicesTests.test_smart_reply_service_persists_privacy_minimized_metadata_and_idempotency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_phase12_services.py", line 98, in test_smart_reply_service_persists_privacy_minimized_metadata_and_idempotency
+    provider = FakePhase12Provider(
+               ^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakePhase12Provider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_subject_service_generates_3_to_5_suggestions_and_handles_provider_errors (apps.ai_engine.tests.test_phase12_services.Phase12ServicesTests.test_subject_service_generates_3_to_5_suggestions_and_handles_provider_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_phase12_services.py", line 219, in test_subject_service_generates_3_to_5_suggestions_and_handles_provider_errors
+    provider = FakePhase12Provider(
+               ^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakePhase12Provider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_summarization_service_extracts_structured_fields (apps.ai_engine.tests.test_phase12_services.Phase12ServicesTests.test_summarization_service_extracts_structured_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_phase12_services.py", line 156, in test_summarization_service_extracts_structured_fields
+    provider = FakePhase12Provider(
+               ^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakePhase12Provider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_translation_service_auto_detect_and_rtl_flag (apps.ai_engine.tests.test_phase12_services.Phase12ServicesTests.test_translation_service_auto_detect_and_rtl_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_phase12_services.py", line 192, in test_translation_service_auto_detect_and_rtl_flag
+    provider = FakePhase12Provider(
+               ^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakePhase12Provider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_all_six_writing_endpoints_succeed_with_consistent_contract (apps.ai_engine.tests.test_writing_improvement_api.WritingImprovementAPITests.test_all_six_writing_endpoints_succeed_with_consistent_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_api.py", line 80, in test_all_six_writing_endpoints_succeed_with_consistent_contract
+    return_value=self._service_factory(),
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_api.py", line 44, in _service_factory
+    provider = FakeWritingProvider(response_payload=payload, error=error)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeWritingProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_history_is_strictly_user_isolated (apps.ai_engine.tests.test_writing_improvement_api.WritingImprovementAPITests.test_history_is_strictly_user_isolated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_api.py", line 165, in test_history_is_strictly_user_isolated
+    return_value=self._service_factory(),
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_api.py", line 44, in _service_factory
+    provider = FakeWritingProvider(response_payload=payload, error=error)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeWritingProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_invalid_inputs_return_400 (apps.ai_engine.tests.test_writing_improvement_api.WritingImprovementAPITests.test_invalid_inputs_return_400)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 81, in reverse
+    extra, resolver = resolver.namespace_dict[ns]
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^
+KeyError: 'ai_engine'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_api.py", line 102, in test_invalid_inputs_return_400
+    reverse("ai_engine:writing-rewrite"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 92, in reverse
+    raise NoReverseMatch("%s is not a registered namespace" % key)
+django.urls.exceptions.NoReverseMatch: 'ai_engine' is not a registered namespace
+
+======================================================================
+ERROR: test_provider_errors_map_to_safe_http_statuses (apps.ai_engine.tests.test_writing_improvement_api.WritingImprovementAPITests.test_provider_errors_map_to_safe_http_statuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 81, in reverse
+    extra, resolver = resolver.namespace_dict[ns]
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^
+KeyError: 'ai_engine'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_api.py", line 124, in test_provider_errors_map_to_safe_http_statuses
+    url = reverse("ai_engine:writing-rewrite")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 92, in reverse
+    raise NoReverseMatch("%s is not a registered namespace" % key)
+django.urls.exceptions.NoReverseMatch: 'ai_engine' is not a registered namespace
+
+======================================================================
+ERROR: test_requires_authentication_and_verified_account (apps.ai_engine.tests.test_writing_improvement_api.WritingImprovementAPITests.test_requires_authentication_and_verified_account)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 81, in reverse
+    extra, resolver = resolver.namespace_dict[ns]
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^
+KeyError: 'ai_engine'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_api.py", line 48, in test_requires_authentication_and_verified_account
+    url = reverse("ai_engine:writing-rewrite")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/urls/base.py", line 92, in reverse
+    raise NoReverseMatch("%s is not a registered namespace" % key)
+django.urls.exceptions.NoReverseMatch: 'ai_engine' is not a registered namespace
+
+======================================================================
+ERROR: test_all_dedicated_improvement_helpers_invoke_correct_operations (apps.ai_engine.tests.test_writing_improvement_service.WritingImprovementServiceTests.test_all_dedicated_improvement_helpers_invoke_correct_operations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 173, in test_all_dedicated_improvement_helpers_invoke_correct_operations
+    service, provider = self._make_service()
+                        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 95, in _make_service
+    provider=provider or FakeWritingProvider(),
+                         ^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeWritingProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_idempotency_replay_avoids_duplicate_gemini_calls (apps.ai_engine.tests.test_writing_improvement_service.WritingImprovementServiceTests.test_idempotency_replay_avoids_duplicate_gemini_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 139, in test_idempotency_replay_avoids_duplicate_gemini_calls
+    service, provider = self._make_service()
+                        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 95, in _make_service
+    provider=provider or FakeWritingProvider(),
+                         ^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeWritingProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_quota_and_timeout_errors_propagate_safely (apps.ai_engine.tests.test_writing_improvement_service.WritingImprovementServiceTests.test_quota_and_timeout_errors_propagate_safely)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 201, in test_quota_and_timeout_errors_propagate_safely
+    service, provider = self._make_service(usage_tracker=tracker)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 95, in _make_service
+    provider=provider or FakeWritingProvider(),
+                         ^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeWritingProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_rejects_foreign_draft_id (apps.ai_engine.tests.test_writing_improvement_service.WritingImprovementServiceTests.test_rejects_foreign_draft_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 154, in test_rejects_foreign_draft_id
+    service, provider = self._make_service()
+                        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 95, in _make_service
+    provider=provider or FakeWritingProvider(),
+                         ^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeWritingProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_rewrite_executes_via_ai_service_and_stores_privacy_minimized_record (apps.ai_engine.tests.test_writing_improvement_service.WritingImprovementServiceTests.test_rewrite_executes_via_ai_service_and_stores_privacy_minimized_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 101, in test_rewrite_executes_via_ai_service_and_stores_privacy_minimized_record
+    service, provider = self._make_service()
+                        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_writing_improvement_service.py", line 95, in _make_service
+    provider=provider or FakeWritingProvider(),
+                         ^^^^^^^^^^^^^^^^^^^^^
+TypeError: Can't instantiate abstract class FakeWritingProvider with abstract methods agenerate, is_configured, test_connection, validate_config
+
+======================================================================
+ERROR: test_templates_expose_unavailable_realtime_push_trigger (apps.automation.tests_phase18.AutomationAndNotificationPhase18Tests.test_templates_expose_unavailable_realtime_push_trigger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tests_phase18.py", line 446, in test_templates_expose_unavailable_realtime_push_trigger
+    triggers = res.data["data"]["capabilities"]["triggers"]
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'capabilities'
+
+======================================================================
+ERROR: test_worker_never_switches_sender_account_when_bound_connection_revoked (apps.automation.tests_phase18.ScheduledEmailPhase18Tests.test_worker_never_switches_sender_account_when_bound_connection_revoked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "uq_google_conn_active_user_provider"
+DETAIL:  Key (user_id, provider)=(8b9eb08b-a0c4-4099-a100-49a1d1d23288, google) already exists.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tests_phase18.py", line 248, in test_worker_never_switches_sender_account_when_bound_connection_revoked
+    self._create_google_connection(self.user, "other-sender@gmail.com")
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tests_phase18.py", line 92, in _create_google_connection
+    return GoogleAccountConnection.objects.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/query.py", line 663, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/query.py", line 1864, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1882, in execute_sql
+    cursor.execute(sql, params)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+django.db.utils.IntegrityError: duplicate key value violates unique constraint "uq_google_conn_active_user_provider"
+DETAIL:  Key (user_id, provider)=(8b9eb08b-a0c4-4099-a100-49a1d1d23288, google) already exists.
+
+======================================================================
+ERROR: test_worker_sends_with_stable_idempotency_key_and_marks_accepted (apps.automation.tests_phase18.ScheduledEmailPhase18Tests.test_worker_sends_with_stable_idempotency_key_and_marks_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tests_phase18.py", line 226, in test_worker_sends_with_stable_idempotency_key_and_marks_accepted
+    self.assertEqual(summary["claimed"], 1)
+                     ~~~~~~~^^^^^^^^^^^
+KeyError: 'claimed'
+
+======================================================================
+ERROR: test_concurrency_lock_and_pause_resume_and_disconnect_preservation (apps.gmail.tests.Phase15GmailBackendTests.test_concurrency_lock_and_pause_resume_and_disconnect_preservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/gmail/tests.py", line 488, in test_concurrency_lock_and_pause_resume_and_disconnect_preservation
+    self.assertEqual(pause_res.data["data"]["status"]["ui_state"], "paused")
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'status'
+
+======================================================================
+ERROR: test_incremental_sync_and_expired_history_fallback (apps.gmail.tests.Phase15GmailBackendTests.test_incremental_sync_and_expired_history_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/gmail/tests.py", line 453, in test_incremental_sync_and_expired_history_fallback
+    self.assertEqual(run.status, GmailSyncRunStatus.COMPLETED)
+                     ^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'status'
+
+======================================================================
+ERROR: test_initial_selective_sync_idempotency_threads_labels_and_drafts_isolation (apps.gmail.tests.Phase15GmailBackendTests.test_initial_selective_sync_idempotency_threads_labels_and_drafts_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/gmail/tests.py", line 358, in test_initial_selective_sync_idempotency_threads_labels_and_drafts_isolation
+    self.assertEqual(run1.status, GmailSyncRunStatus.COMPLETED)
+                     ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'status'
+
+======================================================================
+ERROR: test_automation_worker_once_executes_cleanly (core.tests_phase20_integration.Phase20IntegrationSecurityTestCase.test_automation_worker_once_executes_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+psycopg.OperationalError: the connection is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/core/tests_phase20_integration.py", line 247, in test_automation_worker_once_executes_cleanly
+    call_command("run_automation_worker", "--once")
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/core/management/__init__.py", line 194, in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/core/management/base.py", line 460, in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/management/commands/run_automation_worker.py", line 70, in handle
+    summary = run_automation_tick(batch_size=batch_size, worker_id=worker_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tasks.py", line 84, in run_automation_tick
+    sched_result = process_due_scheduled_emails_task(batch_size=batch_size, worker_id=worker_id)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tasks.py", line 40, in process_due_scheduled_emails_task
+    return ScheduledEmailService().run_due_batch(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/services/scheduling_service.py", line 1319, in run_due_batch
+    recovered = self.recover_stale_claims()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/services/scheduling_service.py", line 855, in recover_stale_claims
+    stale_rows = list(
+                 ^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/query.py", line 384, in __iter__
+    self._fetch_all()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/query.py", line 1945, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1621, in execute_sql
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 320, in cursor
+    return self._cursor()
+           ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 297, in _cursor
+    with self.wrap_database_errors:
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+django.db.utils.OperationalError: the connection is closed
+
+======================================================================
+ERROR: test_billing_endpoints_removed_and_features_work_without_paid_subscriptions (core.tests_phase20_integration.Phase20IntegrationSecurityTestCase.test_billing_endpoints_removed_and_features_work_without_paid_subscriptions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+psycopg.OperationalError: the connection is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/core/tests_phase20_integration.py", line 31, in setUp
+    self.user_a = User.objects.create_user(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/managers.py", line 44, in create_user
+    return self._create_user(email=email, *** **extra_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/managers.py", line 27, in _create_user
+    user.save(using=self._db)
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/models.py", line 162, in save
+    super().save(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/contrib/auth/base_user.py", line 65, in save
+    super().save(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/query.py", line 1864, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1880, in execute_sql
+    with self.connection.cursor() as cursor:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 320, in cursor
+    return self._cursor()
+           ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 297, in _cursor
+    with self.wrap_database_errors:
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+django.db.utils.OperationalError: the connection is closed
+
+======================================================================
+ERROR: test_cross_user_isolation_across_core_modules (core.tests_phase20_integration.Phase20IntegrationSecurityTestCase.test_cross_user_isolation_across_core_modules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+psycopg.OperationalError: the connection is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/core/tests_phase20_integration.py", line 31, in setUp
+    self.user_a = User.objects.create_user(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/managers.py", line 44, in create_user
+    return self._create_user(email=email, *** **extra_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/managers.py", line 27, in _create_user
+    user.save(using=self._db)
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/models.py", line 162, in save
+    super().save(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/contrib/auth/base_user.py", line 65, in save
+    super().save(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/query.py", line 1864, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1880, in execute_sql
+    with self.connection.cursor() as cursor:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 320, in cursor
+    return self._cursor()
+           ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 297, in _cursor
+    with self.wrap_database_errors:
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+django.db.utils.OperationalError: the connection is closed
+
+======================================================================
+ERROR: test_health_and_readiness_endpoints_return_safe_payloads (core.tests_phase20_integration.Phase20IntegrationSecurityTestCase.test_health_and_readiness_endpoints_return_safe_payloads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+psycopg.OperationalError: the connection is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/core/tests_phase20_integration.py", line 31, in setUp
+    self.user_a = User.objects.create_user(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/managers.py", line 44, in create_user
+    return self._create_user(email=email, *** **extra_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/managers.py", line 27, in _create_user
+    user.save(using=self._db)
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/models.py", line 162, in save
+    super().save(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/contrib/auth/base_user.py", line 65, in save
+    super().save(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/query.py", line 1864, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1880, in execute_sql
+    with self.connection.cursor() as cursor:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 320, in cursor
+    return self._cursor()
+           ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 297, in _cursor
+    with self.wrap_database_errors:
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+django.db.utils.OperationalError: the connection is closed
+
+======================================================================
+ERROR: test_suspended_user_loses_api_access_immediately (core.tests_phase20_integration.Phase20IntegrationSecurityTestCase.test_suspended_user_loses_api_access_immediately)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+psycopg.OperationalError: the connection is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/core/tests_phase20_integration.py", line 31, in setUp
+    self.user_a = User.objects.create_user(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/managers.py", line 44, in create_user
+    return self._create_user(email=email, *** **extra_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/managers.py", line 27, in _create_user
+    user.save(using=self._db)
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/models.py", line 162, in save
+    super().save(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/contrib/auth/base_user.py", line 65, in save
+    super().save(*args, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 902, in save
+    self.save_base(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1008, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1169, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/base.py", line 1210, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/query.py", line 1864, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1880, in execute_sql
+    with self.connection.cursor() as cursor:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 320, in cursor
+    return self._cursor()
+           ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 297, in _cursor
+    with self.wrap_database_errors:
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/base/base.py", line 298, in _cursor
+    return self._prepare_cursor(self.create_cursor(name))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/db/backends/postgresql/base.py", line 429, in create_cursor
+    cursor = self.connection.cursor()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/connection.py", line 211, in cursor
+    self._check_connection_ok()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/psycopg/_connection_base.py", line 531, in _check_connection_ok
+    raise e.OperationalError("the connection is closed")
+django.db.utils.OperationalError: the connection is closed
+
+======================================================================
+FAIL: test_normal_users_cannot_bypass_duplicate_registration_even_when_test_mode_enabled (apps.accounts.test_auth.DedicatedTestGmailRepeatRegistrationTests.test_normal_users_cannot_bypass_duplicate_registration_even_when_test_mode_enabled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/test_auth.py", line 1062, in test_normal_users_cannot_bypass_duplicate_registration_even_when_test_mode_enabled
+    self.assertEqual(first.status_code, 201)
+AssertionError: 500 != 201
+
+======================================================================
+FAIL: test_production_environment_unconditionally_disables_repeat_registration_exception (apps.accounts.test_auth.DedicatedTestGmailRepeatRegistrationTests.test_production_environment_unconditionally_disables_repeat_registration_exception)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/test/utils.py", line 456, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/test_auth.py", line 1099, in test_production_environment_unconditionally_disables_repeat_registration_exception
+    self.assertEqual(first.status_code, 201)
+AssertionError: 500 != 201
+
+======================================================================
+FAIL: test_repeat_registration_for_dedicated_test_gmail_reuses_account_and_invalidates_old_otps (apps.accounts.test_auth.DedicatedTestGmailRepeatRegistrationTests.test_repeat_registration_for_dedicated_test_gmail_reuses_account_and_invalidates_old_otps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/test_auth.py", line 941, in test_repeat_registration_for_dedicated_test_gmail_reuses_account_and_invalidates_old_otps
+    self.assertEqual(first_reg.status_code, 201)
+AssertionError: 500 != 201
+
+======================================================================
+FAIL: test_resend_failure_on_repeat_registration_preserves_verified_account_and_returns_error (apps.accounts.test_auth.DedicatedTestGmailRepeatRegistrationTests.test_resend_failure_on_repeat_registration_preserves_verified_account_and_returns_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/test_auth.py", line 1138, in test_resend_failure_on_repeat_registration_preserves_verified_account_and_returns_error
+    self.assertEqual(reg.status_code, 201)
+AssertionError: 500 != 201
+
+======================================================================
+FAIL: test_gmail_registration_dispatches_via_resend_stores_receipt_and_verifies_account (apps.accounts.test_auth.ResendEmailOTPIntegrationTests.test_gmail_registration_dispatches_via_resend_stores_receipt_and_verifies_account)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/test_auth.py", line 709, in test_gmail_registration_dispatches_via_resend_stores_receipt_and_verifies_account
+    with patch(
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/unittest/_log.py", line 84, in __exit__
+    self._raiseFailure(
+AssertionError: no logs of level INFO or higher triggered on mailgenius.accounts
+
+======================================================================
+FAIL: test_otp_purpose_isolation_blocks_cross_purpose_verification (apps.accounts.test_auth.ResendEmailOTPIntegrationTests.test_otp_purpose_isolation_blocks_cross_purpose_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/test_auth.py", line 821, in test_otp_purpose_isolation_blocks_cross_purpose_verification
+    self.assertEqual(reg_resp.status_code, 201)
+AssertionError: 500 != 201
+
+======================================================================
+FAIL: test_resend_domain_error_rolls_back_registration_cleanly (apps.accounts.test_auth.ResendEmailOTPIntegrationTests.test_resend_domain_error_rolls_back_registration_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/accounts/test_auth.py", line 797, in test_resend_domain_error_rolls_back_registration_cleanly
+    self.assertEqual(resp.status_code, 503)
+AssertionError: 500 != 503
+
+======================================================================
+FAIL: test_connection_test_endpoint_rate_limited (apps.ai_engine.tests.test_api.AIEngineAPITestCase.test_connection_test_endpoint_rate_limited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/django/test/utils.py", line 456, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/ai_engine/tests/test_api.py", line 236, in test_connection_test_endpoint_rate_limited
+    self.assertEqual(r3.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+AssertionError: 200 != 429
+
+======================================================================
+FAIL: test_admin_rbac_denies_non_admin_and_allows_admin (apps.analytics.tests_phase19.Phase19AnalyticsAdminNotificationsTests.test_admin_rbac_denies_non_admin_and_allows_admin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/analytics/tests_phase19.py", line 72, in test_admin_rbac_denies_non_admin_and_allows_admin
+    self.assertEqual(ok.status_code, 200)
+AssertionError: 500 != 200
+
+======================================================================
+FAIL: test_admin_system_health_and_read_only_audit_logs (apps.analytics.tests_phase19.Phase19AnalyticsAdminNotificationsTests.test_admin_system_health_and_read_only_audit_logs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/analytics/tests_phase19.py", line 114, in test_admin_system_health_and_read_only_audit_logs
+    self.assertEqual(health_res.status_code, 200)
+AssertionError: 500 != 200
+
+======================================================================
+FAIL: test_cancel_rejects_processing_and_outcome_unknown (apps.automation.tests_phase18.ScheduledEmailPhase18Tests.test_cancel_rejects_processing_and_outcome_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tests_phase18.py", line 185, in test_cancel_rejects_processing_and_outcome_unknown
+    self.assertEqual(res.status_code, 409)
+AssertionError: 500 != 409
+
+======================================================================
+FAIL: test_cross_user_isolation_returns_404 (apps.automation.tests_phase18.ScheduledEmailPhase18Tests.test_cross_user_isolation_returns_404)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tests_phase18.py", line 154, in test_cross_user_isolation_returns_404
+    self.assertEqual(res.status_code, 404)
+AssertionError: 500 != 404
+
+======================================================================
+FAIL: test_dst_gap_and_ambiguous_fold_rejected_via_api (apps.automation.tests_phase18.ScheduledEmailPhase18Tests.test_dst_gap_and_ambiguous_fold_rejected_via_api)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tests_phase18.py", line 170, in test_dst_gap_and_ambiguous_fold_rejected_via_api
+    self.assertEqual(res.status_code, 400)
+AssertionError: 500 != 400
+
+======================================================================
+FAIL: test_requires_explicit_confirmation_and_creates_utc_schedule (apps.automation.tests_phase18.ScheduledEmailPhase18Tests.test_requires_explicit_confirmation_and_creates_utc_schedule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/automation/tests_phase18.py", line 134, in test_requires_explicit_confirmation_and_creates_utc_schedule
+    self.assertEqual(bad.status_code, 400)
+AssertionError: 500 != 400
+
+======================================================================
+FAIL: test_resume_full_lifecycle_and_owner_isolation (apps.document_ai.tests_phase17.Phase17APITestCase.test_resume_full_lifecycle_and_owner_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/document_ai/tests_phase17.py", line 182, in test_resume_full_lifecycle_and_owner_isolation
+    self.assertEqual(export_res.status_code, status.HTTP_200_OK)
+AssertionError: 404 != 200
+
+======================================================================
+FAIL: test_template_crud_duplicate_favorite_archive_preview_and_isolation (apps.emails.tests_phase13.Phase13EmailManagementAPITests.test_template_crud_duplicate_favorite_archive_preview_and_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/emails/tests_phase13.py", line 104, in test_template_crud_duplicate_favorite_archive_preview_and_isolation
+    self.assertEqual(missing_res.status_code, status.HTTP_400_BAD_REQUEST)
+AssertionError: 500 != 400
+
+======================================================================
+FAIL: test_sent_history_list_search_detail_and_isolation (apps.gmail.tests_phase16.Phase16GmailSendingAPITests.test_sent_history_list_search_detail_and_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/gmail/tests_phase16.py", line 505, in test_sent_history_list_search_detail_and_isolation
+    self.assertEqual(list_resp.status_code, status.HTTP_200_OK)
+AssertionError: 500 != 200
+
+======================================================================
+FAIL: test_callback_handles_consent_denial_cleanly (apps.integrations.tests.Phase14GoogleOAuthAPITests.test_callback_handles_consent_denial_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 176, in test_callback_handles_consent_denial_cleanly
+    _, _, state = self._initiate_and_extract_state()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 108, in _initiate_and_extract_state
+    self.assertEqual(res.status_code, 200)
+AssertionError: 503 != 200
+
+======================================================================
+FAIL: test_callback_handles_token_exchange_failure (apps.integrations.tests.Phase14GoogleOAuthAPITests.test_callback_handles_token_exchange_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/unittest/mock.py", line 1378, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 256, in test_callback_handles_token_exchange_failure
+    _, _, state = self._initiate_and_extract_state()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 108, in _initiate_and_extract_state
+    self.assertEqual(res.status_code, 200)
+AssertionError: 503 != 200
+
+======================================================================
+FAIL: test_callback_rejects_invalid_expired_and_replayed_state (apps.integrations.tests.Phase14GoogleOAuthAPITests.test_callback_rejects_invalid_expired_and_replayed_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 150, in test_callback_rejects_invalid_expired_and_replayed_state
+    _, _, expired_state = self._initiate_and_extract_state()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 108, in _initiate_and_extract_state
+    self.assertEqual(res.status_code, 200)
+AssertionError: 503 != 200
+
+======================================================================
+FAIL: test_callback_rejects_invalid_id_token_variants (apps.integrations.tests.Phase14GoogleOAuthAPITests.test_callback_rejects_invalid_id_token_variants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/unittest/mock.py", line 1378, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 277, in test_callback_rejects_invalid_id_token_variants
+    _, _, s1 = self._initiate_and_extract_state()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 108, in _initiate_and_extract_state
+    self.assertEqual(res.status_code, 200)
+AssertionError: 503 != 200
+
+======================================================================
+FAIL: test_callback_success_links_account_encrypts_token_and_never_leaks_tokens (apps.integrations.tests.Phase14GoogleOAuthAPITests.test_callback_success_links_account_encrypts_token_and_never_leaks_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/unittest/mock.py", line 1378, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 202, in test_callback_success_links_account_encrypts_token_and_never_leaks_tokens
+    _, _, state = self._initiate_and_extract_state()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 108, in _initiate_and_extract_state
+    self.assertEqual(res.status_code, 200)
+AssertionError: 503 != 200
+
+======================================================================
+FAIL: test_connect_generates_authorization_url_with_least_privilege_scopes_and_no_secrets (apps.integrations.tests.Phase14GoogleOAuthAPITests.test_connect_generates_authorization_url_with_least_privilege_scopes_and_no_secrets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 117, in test_connect_generates_authorization_url_with_least_privilege_scopes_and_no_secrets
+    res, auth_url, state = self._initiate_and_extract_state()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 108, in _initiate_and_extract_state
+    self.assertEqual(res.status_code, 200)
+AssertionError: 503 != 200
+
+======================================================================
+FAIL: test_connect_rate_limiting_enforced (apps.integrations.tests.Phase14GoogleOAuthAPITests.test_connect_rate_limiting_enforced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 509, in test_connect_rate_limiting_enforced
+    self.assertEqual(
+AssertionError: 503 != 200
+
+======================================================================
+FAIL: test_duplicate_google_account_cannot_be_linked_to_second_user_and_isolates_access (apps.integrations.tests.Phase14GoogleOAuthAPITests.test_duplicate_google_account_cannot_be_linked_to_second_user_and_isolates_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/unittest/mock.py", line 1378, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 335, in test_duplicate_google_account_cannot_be_linked_to_second_user_and_isolates_access
+    _, _, state_b = self._initiate_and_extract_state()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 108, in _initiate_and_extract_state
+    self.assertEqual(res.status_code, 200)
+AssertionError: 503 != 200
+
+======================================================================
+FAIL: test_reauthorization_updates_existing_connection_without_duplicates (apps.integrations.tests.Phase14GoogleOAuthAPITests.test_reauthorization_updates_existing_connection_without_duplicates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/unittest/mock.py", line 1378, in patched
+    return func(*newargs, **newkeywargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 471, in test_reauthorization_updates_existing_connection_without_duplicates
+    _, _, state = self._initiate_and_extract_state(mode="reauthorize")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/apps/integrations/tests.py", line 108, in _initiate_and_extract_state
+    self.assertEqual(res.status_code, 200)
+AssertionError: 503 != 200
+
+======================================================================
+FAIL: test_admin_rbac_and_user_search_by_name_and_email (core.tests_phase20_integration.Phase20IntegrationSecurityTestCase.test_admin_rbac_and_user_search_by_name_and_email)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/Mailgenius-Ai/Mailgenius-Ai/backend/core/tests_phase20_integration.py", line 172, in test_admin_rbac_and_user_search_by_name_and_email
+    self.assertEqual(health_res.status_code, 200)
+AssertionError: 500 != 200
+
+----------------------------------------------------------------------
+Ran 415 tests in 41.828s
+
+FAILED (failures=27, errors=39)
+Destroying test database for alias 'default' ('test_mailgenius_db')...
+  Applying token_blacklist.0012_alter_outstandingtoken_user... OK
+System check identified no issues (0 silenced).
+Created demo account 'demo.phase8@example.com' (role=professional, is_staff=False, onboarding_completed=True).
+Updated demo account 'demo.phase8@example.com' (role=professional, is_staff=False, onboarding_completed=True).
+Error: Process completed with exit code 1.
