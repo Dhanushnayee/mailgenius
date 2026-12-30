@@ -2,7 +2,6 @@
 
 **AI-powered email productivity and communication platform** for generating, editing, translating, summarizing, automating, and sending professional emails with Google Gemini and authorized Gmail integration.
 
-> **Current Project Status:** **Phase 02 of 20** (Project Setup & Development Environment).  
 > Complete product/architecture specifications live under [`docs/`](./docs/README.md). Application business features (authentication, AI engine, Gmail OAuth, workspace editor, automation, admin) are scheduled across Phases 03–20.
 
 ---
