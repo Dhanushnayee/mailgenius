@@ -1,5 +1,0 @@
-{
-  "summary": "Phase 20 full-stack security audit summary and proof-of-concept verification report for MailGenius AI covering resolved vulnerabilities across billing redirects, suspended-account revocation, production demo/API guards, centralized entitlements, audit redaction, and XSS/IDOR defenses.",
-  "updatedAt": "2026-12-06T10:21:33.668733812Z",
-  "userFacing": true
-}

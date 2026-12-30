@@ -1,5 +1,0 @@
-{
-  "summary":  "Security summary and proof-of-concept verification results covering project-wide audit fixes across backend auth/audit logging and frontend routing/CI.",
-  "updatedAt":  "2026-12-09T11:49:05.671134814Z",
-  "userFacing":  true
-}
