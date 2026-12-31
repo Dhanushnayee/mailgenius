@@ -209,7 +209,7 @@ class CORSAndProductionConfigPureTests(unittest.TestCase):
         self.assertIn("VITE_API_BASE_URL", pages_src)
         self.assertIn("VITE_BASE_PATH", pages_src)
         self.assertIn(
-            "vars.VITE_API_BASE_URL || 'https://mailgenius-backend-yt8a.onrender.com/api/v1'",
+            "vars.VITE_API_BASE_URL || 'https://mailgenius-backend-nk8q.onrender.com/api/v1'",
             pages_src,
         )
 
