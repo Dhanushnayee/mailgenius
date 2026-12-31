@@ -50,7 +50,7 @@ jobs:
 
       - name: Build production frontend bundle
         env:
-          VITE_API_BASE_URL: https://api.mailgenius.example/api/v1
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
         run: npm run build
 
       - name: Scan built bundle for hardcoded secrets or localhost fallbacks
