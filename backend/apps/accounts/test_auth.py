@@ -1540,7 +1540,7 @@ class CrossSiteProductionCookieAuthRegressionTests(TestCase):
 
     def setUp(self):
         cache.clear()
-        self.client = APIClient()
+        self.client = APIClient(enforce_csrf_checks=True)
 
     def _assert_cross_site_cookie_attrs(self, cookies):
         self.assertIn("mg_access_token", cookies)
@@ -1780,7 +1780,7 @@ class SingleDomainCookieSessionPersistenceTests(TestCase):
 
     def setUp(self):
         cache.clear()
-        self.client = APIClient()
+        self.client = APIClient(enforce_csrf_checks=True)
 
     def _assert_same_origin_cookies(self, cookies):
         for name, expected_path, expected_httponly in (
